@@ -3,14 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2a0f40">
+  <meta name="theme-color" content="#ffe01b">
   <title>SignalBox · Responder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" href="/img/signal-logo.svg">
 </head>
 <body>
-  <header class="topbar"><a class="logo" href="/">SIGNAL<span>BOX</span></a><span class="muted" style="color:#cdbee0">Responder app</span></header>
+  <div class="mast">
+    <header class="masthead">
+      <a class="brand" href="/"><img src="/img/signal-logo.svg" alt=""><span>SIGNALBOX</span></a>
+      <div class="event"><b>Responder</b><span lang="hi">रेस्पॉन्डर ऐप</span></div>
+    </header>
+  </div>
   <main class="phone">
-    <p><select id="who" aria-label="Who are you?" style="width:100%"></select></p>
+    <section class="panel">
+      <div class="tag"><b>WHO'S ON DUTY</b><span lang="hi">ड्यूटी पर</span></div>
+      <select id="who" aria-label="Who are you?" style="width:100%"></select>
+      <div id="me" style="margin-top:10px"></div>
+    </section>
     <div id="main"></div>
   </main>
   <script src="/socket.io/socket.io.js"></script>

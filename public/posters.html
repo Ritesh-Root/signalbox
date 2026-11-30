@@ -4,16 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SignalBox · QR posters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" href="/img/signal-logo.svg">
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="/">SIGNAL<span>BOX</span></a>
-    <nav class="nav"><a href="/control">Control room</a><a href="/responder">Responder app</a><a class="on" href="/posters">QR posters</a><a href="/review">Review</a></nav>
-  </header>
+  <div class="mast">
+    <header class="masthead">
+      <a class="brand" href="/"><img src="/img/signal-logo.svg" alt=""><span>SIGNALBOX</span></a>
+      <div class="event"><b>QR posters</b><span lang="hi">क्यूआर पोस्टर</span></div>
+    </header>
+  </div>
+  <nav class="nav subnav" aria-label="Pages"><a href="/control">Control room</a><a href="/responder">Responder app</a><a class="on" href="/posters">QR posters</a><a href="/review">Review</a></nav>
   <main class="wrap">
-    <div class="noprint" style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-      <p class="muted" style="margin:0 auto 0 0">Print one poster per zone. Phones on the same Wi-Fi can scan them. Set <code>PUBLIC_URL</code> when the server runs elsewhere.</p>
+    <div class="toolbar noprint">
+      <div class="panel"><p class="lede">Print one poster per zone. Phones on the same Wi-Fi can scan them. Set <code>PUBLIC_URL</code> when the server runs somewhere else.</p></div>
       <button onclick="print()">Print posters</button>
     </div>
     <div class="posters" id="posters"></div>
@@ -23,12 +29,13 @@
     const s = await api('/api/state');
     document.querySelector('#posters').innerHTML = s.zones.map((z) => `
       <div class="poster">
-        <div class="muted">${esc(s.event.name)}</div>
-        <div class="big" style="margin:6px 0">Need help? Scan to report</div>
-        <img src="/api/qr/${z.id}.svg" alt="QR code for ${esc(z.name)}">
+        <div class="ask">Need help? Scan me</div>
+        <div lang="hi" class="lede">मदद चाहिए? स्कैन करें</div>
+        <img class="qr" src="/api/qr/${z.id}.svg" alt="QR code for ${esc(z.name)}">
         <div class="zone">${esc(z.name)}</div>
+        <div class="lede">${esc(s.event.name)}</div>
         <div class="url">${esc(s.reportBase + z.id)}</div>
-        <div class="muted" style="margin-top:6px">No app needed · Emergency: 112</div>
+        <div class="lede" style="margin-top:6px">No app needed. Emergency: <b>112</b></div>
       </div>`).join('');
   </script>
 </body>

@@ -21,7 +21,7 @@ function render() {
   }
   sel.value = me ?? '';
   const r = S.responders.find((x) => x.id === me);
-  if (!r) { $('#main').innerHTML = '<p class="muted">Pick your name to start receiving alerts.</p>'; return; }
+  if (!r) { $('#me').innerHTML = '<p class="lede">Pick your name to start receiving alerts.</p>'; $('#main').innerHTML = ''; return; }
 
   const inc = r.incidentId ? S.incidents.find((i) => i.id === r.incidentId) : null;
   if (inc && inc.status === 'assigned' && lastAlert !== inc.id) {
@@ -32,12 +32,13 @@ function render() {
   lastAlert = inc?.id ?? null;
 
   const where = `<select id="where" aria-label="Your location">${S.zones.map((z) => `<option value="${z.id}" ${z.id === r.zoneId ? 'selected' : ''}>${esc(z.name)}</option>`).join('')}</select>`;
-  $('#main').innerHTML = `<p class="muted">Status: <b>${STATUS_LABEL[r.status]}</b> · I'm at ${where}</p>` + (inc ? alertCard(inc) : idle());
+  $('#me').innerHTML = `<p class="lede">Status: <b>${STATUS_LABEL[r.status]}</b>. I'm at ${where}</p>`;
+  $('#main').innerHTML = inc ? alertCard(inc) : idle();
   tick();
 }
 
 function idle() {
-  return '<div class="panel done"><div class="tick">✅</div><div class="big">No active alert</div><p class="muted">Keep this page open. New alerts beep and vibrate.</p></div>';
+  return '<div class="panel done"><img src="/img/bolt.svg" alt=""><div class="big">All clear</div><p class="lede">Keep this page open. New alerts beep and vibrate.</p></div>';
 }
 
 function alertCard(inc) {
@@ -49,7 +50,7 @@ function alertCard(inc) {
     onscene: '<button class="ok" data-act="resolve">Resolved</button>',
   }[inc.status] ?? '';
   return `<div class="alert p${inc.priority}" data-id="${inc.id}">
-    <div class="r1" style="display:flex;gap:8px;align-items:center"><span class="badge b${inc.priority}">P${inc.priority}</span><span class="muted">${inc.id}</span>
+    <div class="r1" style="display:flex;gap:8px;align-items:center"><span class="badge b${inc.priority}">P${inc.priority}</span><img src="/img/icon-${inc.type}.svg" alt="" style="width:30px;height:30px"><span class="muted">${inc.id}</span>
       ${inc.status === 'assigned' ? `<span class="timer" style="margin-left:auto" data-deadline="${inc.ackDeadline}"></span>` : ''}</div>
     <div class="big" style="margin-top:6px">${TYPE_LABEL[inc.type]} · ${esc(z.name)}</div>
     ${inc.text ? `<p>“${esc(inc.text)}”</p>` : ''}

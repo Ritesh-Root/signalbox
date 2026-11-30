@@ -20,6 +20,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "assets")
+REPO = "https://github.com/Ritesh-Root/signalbox"
 # The submission form asks for the file to be named after the team.
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "The Chosen One's.pptx")
 
@@ -384,18 +385,14 @@ text(s, L, 5.36, 7.05, 1.25, bullets([
     ("WhatsApp + walkie-talkies: ", "fast, but no location, tracking or record. Nothing joins event ops with physical incident response."),
 ], size=12, after=3))
 head(s, 8.4, 2.52, 3.66, "Links")
-text(s, 8.4, 2.92, 3.66, 1.1, bullets([
-    ("Problem statement: ", ""),
-    ("GitHub repo: ", "shared after the build round"),
-    ("Demo video: ", "shared after the build round"),
-], size=12, after=4))
-# make the first link clickable
-tf = s.shapes[-1].text_frame
-r = tf.paragraphs[0].add_run()
-r.text = "TX-MGT-02 on soatechxpress.in"
-r.font.size, r.font.name = Pt(12), BODY
-r.font.color.rgb = RGBColor(0x1C, 0x4F, 0xC4)
-r.hyperlink.address = "https://soatechxpress.in/vortex/problem-statements"
+LINK = RGBColor(0x1C, 0x4F, 0xC4)
+text(s, 8.4, 2.92, 3.66, 1.1, [
+    P(T("Problem statement: ", bold=True, color=PURPLE, size=12),
+      T("TX-MGT-02 on soatechxpress.in", size=12, color=LINK, link="https://soatechxpress.in/vortex/problem-statements"), bullet="•", after=4),
+    P(T("GitHub repo: ", bold=True, color=PURPLE, size=12),
+      T("github.com/Ritesh-Root/signalbox", size=12, color=LINK, link=REPO), bullet="•", after=4),
+    P(T("Demo video: ", bold=True, color=PURPLE, size=12), T("shared after the build round", size=12), bullet="•", after=4),
+])
 ins = shape(s, 8.4, 4.12, 3.66, 2.45, fill=SOFTYEL, line=GOLD, lw=1.5, radius=0.06)
 text(s, 8.58, 4.2, 3.32, 2.3, [
     P(T("KEY INSIGHT", font=HEAD, size=17, color=PURPLE), after=4),
@@ -430,22 +427,22 @@ for i, (d, v) in enumerate(road):
     text(s, 8.2, y - 0.06, 3.86, 0.56, [P(T(v, size=12.5), after=0)], anchor=MSO_ANCHOR.MIDDLE)
 text(s, 6.75, 6.27, 5.3, 0.35, [P(T("Funding: ", bold=True, color=PURPLE, size=12), T("university incubator and Startup Odisha support, then a seed round.", size=12), after=0)])
 
-# ---------- 11. Prototype / concept ----------
+# ---------- 11. Prototype (working MVP) ----------
 s = new_slide("bg08.jpg", "PROTOTYPE / MODEL")
-head(s, L, 2.52, 4.6, "What We Will Build")
-text(s, L, 2.9, 4.55, 0.9, [P(T("A working MVP during the hackathon: QR incident reporting → live control-room map → "
-                                 "auto-dispatch with escalation timers.", size=12.5), after=0)])
-head(s, L, 3.62, 4.6, "Key Features (MVP)")
+head(s, L, 2.52, 4.6, "What We Built")
+text(s, L, 2.9, 4.55, 0.9, [P(T("A working MVP: QR incident reporting → live control-room map → "
+                                 "auto-dispatch with escalation timers. Core logic covered by automated tests.", size=12.5), after=0)])
+head(s, L, 3.62, 4.6, "Key Features (working today)")
 text(s, L, 4.0, 4.55, 1.35, [
     P(T(t, size=12.5), bullet="#", indent=0.3, after=4) for i, t in enumerate([
         "Report from a QR poster in under 15 seconds, zone auto-tagged",
         "Live map with incident status, responders and zone headcounts",
-        "Escalation timer and a full incident timeline for review"])])
+        "Auto-escalation and a full incident timeline for review"])])
 head(s, L, 5.38, 4.6, "Demo / Repo Link")
-text(s, L, 5.76, 4.55, 0.55, [P(T("Will be added after the build round (4 Dec 2026).", size=12.5), after=0)])
+text(s, L, 5.76, 4.55, 0.55, [P(T("github.com/Ritesh-Root/signalbox", size=12.5, color=LINK, link=REPO), after=0)])
 shape(s, 5.82, 2.6, 6.26, 3.56, fill=None, line=PURPLE, lw=2, kind=MSO_SHAPE.RECTANGLE)
-picture(s, os.path.join(ASSETS, "dashboard_mockup.png"), 5.85, 2.63, 6.2, 3.5)
-text(s, 5.82, 6.2, 6.26, 0.35, [P(T("Concept mock-up of the SignalBox control room (design only, not built yet)",
+picture(s, os.path.join(ASSETS, "control_room.png"), 5.85, 2.63, 6.2, 3.5)
+text(s, 5.82, 6.2, 6.26, 0.35, [P(T("Screenshot of the working SignalBox control room, running the demo scenario",
                                     italic=True, size=10.5, color=MUTED), after=0)], align=PP_ALIGN.CENTER)
 
 # ---------- 12. Business model ----------

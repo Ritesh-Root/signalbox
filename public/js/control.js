@@ -19,7 +19,9 @@ document.addEventListener('focusout', () => setTimeout(() => {
 
 const zoneOf = (id) => S.zones.find((z) => z.id === id);
 const responderOf = (id) => S.responders.find((r) => r.id === id);
-const occColors = (r) => (r >= 0.85 ? ['#fbd5d6', '#e5484d'] : r >= 0.6 ? ['#fde8c8', '#e58a00'] : ['#d9f2e1', '#16a34a']);
+// [zone fill, label colour, bar colour] by how full the zone is
+const occColors = (r) => (r >= 0.85 ? ['#ffc9cb', '#c4161c', '#e5484d'] : r >= 0.6 ? ['#ffe2b8', '#a65f00', '#e58a00'] : ['#c9f0d6', '#0f7a35', '#16a34a']);
+const PLUM = '#4b1a6b';
 
 function render() {
   $('#event').textContent = S.event.name;
@@ -45,33 +47,35 @@ function renderMap() {
     const perRow = Math.max(1, Math.floor((z.w - 20) / 34));
     dotAt[r.id] = [z.x + 24 + (k % perRow) * 34, z.y + z.h - 22 - Math.floor(k / perRow) * 34];
   }
-  let svg = '<rect width="1000" height="600" rx="14" fill="#eef3fb"/>';
+  let svg = `<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="2.2" fill="#cfe0ff"/></pattern></defs>
+    <rect width="1000" height="600" fill="#eef4ff"/><rect width="1000" height="600" fill="url(#dots)"/>`;
   for (const z of S.zones) {
-    const ratio = z.count / z.capacity, [fill, stroke] = occColors(ratio);
-    svg += `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="3"/>
-      <text class="zname" x="${z.x + 14}" y="${z.y + 32}">${esc(z.name)}</text>
-      <text class="zocc" x="${z.x + 14}" y="${z.y + 56}" fill="${stroke}">${Math.round(ratio * 100)}%</text>`;
+    const ratio = z.count / z.capacity, [fill, label] = occColors(ratio);
+    svg += `<rect x="${z.x + 7}" y="${z.y + 7}" width="${z.w}" height="${z.h}" rx="10" fill="${PLUM}"/>
+      <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="${fill}" stroke="${PLUM}" stroke-width="4"/>
+      <text class="zname${z.w < 200 ? ' sm' : ''}" x="${z.x + 14}" y="${z.y + 40}">${esc(z.name)}</text>
+      <text class="zocc${z.w < 200 ? ' sm' : ''}" x="${z.x + 14}" y="${z.y + 66}" fill="${label}">${Math.round(ratio * 100)}% full</text>`;
   }
   for (const i of open) {
     const r = responderOf(i.assigneeId);
     if (!r) continue;
     const [x1, y1] = dotAt[r.id], [x2, y2] = pinAt[i.id];
-    svg += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${PCOLOR[i.priority]}" stroke-width="3" stroke-dasharray="7 6" fill="none"/>`;
+    svg += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${PCOLOR[i.priority]}" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round" fill="none"/>`;
   }
   for (const r of S.responders) {
     const [x, y] = dotAt[r.id];
-    svg += `<g><title>${esc(r.name)} · ${STATUS_LABEL[r.status]}</title><circle cx="${x}" cy="${y}" r="14" fill="${RCOLOR[r.status]}" stroke="#fff" stroke-width="2"/><text class="rtext" x="${x}" y="${y + 4}" text-anchor="middle">${esc(r.id)}</text></g>`;
+    svg += `<g><title>${esc(r.name)} · ${STATUS_LABEL[r.status]}</title><circle cx="${x}" cy="${y}" r="14" fill="${RCOLOR[r.status]}" stroke="${PLUM}" stroke-width="3"/><text class="rtext" x="${x}" y="${y + 4}" text-anchor="middle">${esc(r.id)}</text></g>`;
   }
   for (const i of open) {
     const [x, y] = pinAt[i.id];
-    svg += `<g class="${i.controlRoom ? 'pulse' : ''}"><title>${esc(i.id)} · ${TYPE_LABEL[i.type]} · P${i.priority}</title><circle cx="${x}" cy="${y}" r="15" fill="${PCOLOR[i.priority]}" stroke="#fff" stroke-width="2"/><text class="pintext" x="${x}" y="${y + 6}" text-anchor="middle">!</text></g>`;
+    svg += `<g class="${i.controlRoom ? 'pulse' : ''}"><title>${esc(i.id)} · ${TYPE_LABEL[i.type]} · P${i.priority}</title><circle cx="${x + 3}" cy="${y + 3}" r="17" fill="${PLUM}"/><circle cx="${x}" cy="${y}" r="17" fill="${PCOLOR[i.priority]}" stroke="${PLUM}" stroke-width="3"/><text class="pintext" x="${x}" y="${y + 7}" text-anchor="middle">!</text></g>`;
   }
   $('#map').innerHTML = svg;
 }
 
 function renderZones() {
   $('#zones').innerHTML = S.zones.map((z) => {
-    const ratio = z.count / z.capacity, [, color] = occColors(ratio);
+    const ratio = z.count / z.capacity, [, , color] = occColors(ratio);
     return `<div class="zrow"><b>${esc(z.name)}</b>
       <div class="bar"><i style="width:${Math.min(100, ratio * 100)}%;background:${color}"></i></div>
       <span class="muted">${z.count.toLocaleString()} / ${z.capacity.toLocaleString()}</span>
@@ -94,7 +98,8 @@ function card(i) {
   const z = zoneOf(i.zoneId);
   const free = S.responders.filter((r) => r.status === 'available');
   return `<article class="inc p${i.priority} ${i.controlRoom ? 'cr' : ''}" data-id="${i.id}">
-    <div class="r1"><span class="badge b${i.priority}">P${i.priority}</span><b>${TYPE_LABEL[i.type]}</b><span class="muted">· ${esc(z.name)}</span>
+    <div class="ico"><img src="/img/icon-${i.type}.svg" alt=""></div>
+    <div class="r1"><span class="badge b${i.priority}">P${i.priority}</span><b>${TYPE_LABEL[i.type]}</b><span class="muted">${esc(z.name)}</span>
       ${i.reports > 1 ? `<span class="chip">${i.reports} reports</span>` : ''}<span class="id">${i.id} · ${fmtTime(i.createdAt)}</span></div>
     ${i.text ? `<div class="txt">“${esc(i.text)}”</div>` : ''}
     <div class="r2"><span>${statusLine(i)}</span>

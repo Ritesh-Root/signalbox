@@ -4,19 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SignalBox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" href="/img/signal-logo.svg">
 </head>
 <body>
-  <header class="topbar"><a class="logo" href="/">SIGNAL<span>BOX</span></a><span style="color:#cdbee0">One live control room for large events</span></header>
   <main class="wrap">
-    <h1>SignalBox MVP</h1>
-    <p class="muted">QR incident reporting → live control-room map → nearest-responder dispatch with automatic escalation.</p>
+    <div class="hero">
+      <img src="/img/signal-logo.svg" alt="">
+      <div>
+        <h1>SIGNALBOX</h1>
+        <p>One live control room for big events. Attendees scan a poster, the nearest responder is alerted, and nothing waits unanswered.</p>
+      </div>
+    </div>
     <div class="home">
-      <a class="panel" href="/control"><b>Control room</b>Live venue map, incident queue, zone headcounts.</a>
-      <a class="panel" href="/responder" target="_blank"><b>Responder app</b>Receive alerts, acknowledge, follow the SOP, resolve.</a>
-      <a class="panel" href="/r/Z1" target="_blank"><b>Report a problem</b>What an attendee sees after scanning the Main Hall poster.</a>
-      <a class="panel" href="/posters"><b>QR posters</b>Printable poster per zone.</a>
-      <a class="panel" href="/review"><b>After-action review</b>Response times, escalations and the full timeline.</a>
+      <a class="panel" href="/control"><div class="tag"><b>CONTROL ROOM</b><span lang="hi">नियंत्रण कक्ष</span></div><p>Live venue map, incident queue and zone headcounts.</p></a>
+      <a class="panel" href="/responder" target="_blank"><div class="tag"><b>RESPONDER APP</b><span lang="hi">रेस्पॉन्डर</span></div><p>Get alerts, accept them, follow the checklist, close them.</p></a>
+      <a class="panel" href="/r/Z1" target="_blank"><div class="tag"><b>REPORT A PROBLEM</b><span lang="hi">समस्या बताएं</span></div><p>What an attendee sees after scanning the Main Hall poster.</p></a>
+      <a class="panel" href="/posters"><div class="tag"><b>QR POSTERS</b><span lang="hi">पोस्टर</span></div><p>One printable poster per zone.</p></a>
+      <a class="panel" href="/review"><div class="tag"><b>REVIEW</b><span lang="hi">समीक्षा</span></div><p>Response times, escalations and every incident's timeline.</p></a>
     </div>
   </main>
 </body>
