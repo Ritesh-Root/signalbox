@@ -4,23 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SignalBox · After-action review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" href="/img/signal-logo.svg">
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="/">SIGNAL<span>BOX</span></a>
-    <nav class="nav"><a href="/control">Control room</a><a href="/responder">Responder app</a><a href="/posters">QR posters</a><a class="on" href="/review">Review</a></nav>
-  </header>
+  <div class="mast">
+    <header class="masthead">
+      <a class="brand" href="/"><img src="/img/signal-logo.svg" alt=""><span>SIGNALBOX</span></a>
+      <div class="event"><b>After-action review</b><span lang="hi">घटना समीक्षा</span></div>
+      <a href="/api/export" style="margin-left:auto"><button>Download full log</button></a>
+    </header>
+  </div>
+  <nav class="nav subnav" aria-label="Pages"><a href="/control">Control room</a><a href="/responder">Responder app</a><a href="/posters">QR posters</a><a class="on" href="/review">Review</a></nav>
   <main class="wrap">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-      <h1 style="margin-right:auto">After-action review</h1>
-      <a href="/api/export"><button>Download full log (JSON)</button></a>
-    </div>
     <div class="tiles" id="tiles"></div>
-    <table>
-      <thead><tr><th>Incident</th><th>Type</th><th>Zone</th><th>Reported</th><th>Time to ack</th><th>Time to resolve</th><th>Escalation</th><th>Status</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <section class="panel">
+      <div class="tag"><b>EVERY INCIDENT</b><span lang="hi">सभी घटनाएँ</span></div>
+      <p class="lede" style="margin-bottom:6px">Click a row to see its full time-stamped timeline.</p>
+      <table>
+        <thead><tr><th>Incident</th><th>Type</th><th>Zone</th><th>Reported</th><th>Time to ack</th><th>Time to resolve</th><th>Escalation</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
   </main>
   <script src="/socket.io/socket.io.js"></script>
   <script type="module" src="/js/review.js"></script>

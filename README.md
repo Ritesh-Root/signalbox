@@ -57,7 +57,8 @@ If the server runs somewhere else, start it with `PUBLIC_URL=https://your-host n
 | Incident engine: dispatch, ack clock, escalation ladder, dedupe, crowd alerts | `src/engine.js` |
 | Demo venue, responders and SOP checklists | `src/seed.js` |
 | REST API, Socket.IO live updates, QR codes, rate limit, JSON persistence | `src/server.js` |
-| Pages (plain HTML + JS, no build step) | `public/` |
+| Pages (plain HTML + JS, no build step), styled after the TechXpress template | `public/`, `public/css/app.css` |
+| Decorative SVGs (sunburst, starburst, bolt, signal logo, incident icons), generated with Codex CLI | `public/img/` |
 | Pitch deck build scripts and diagrams | `pitch-deck/` |
 
 ## MVP limits (honest list)

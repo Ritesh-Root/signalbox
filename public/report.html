@@ -3,29 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2a0f40">
+  <meta name="theme-color" content="#ffe01b">
   <title>Report a problem · SignalBox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" href="/img/signal-logo.svg">
 </head>
 <body>
-  <header class="topbar"><span class="logo">SIGNAL<span>BOX</span></span><span id="event" style="color:#cdbee0;font-size:14px"></span></header>
+  <div class="mast">
+    <header class="masthead">
+      <span class="brand"><img src="/img/signal-logo.svg" alt=""><span>SIGNALBOX</span></span>
+      <div class="event"><b id="event"></b><span lang="hi">मदद चाहिए? · Get help</span></div>
+    </header>
+  </div>
   <main class="phone" id="main">
-    <p class="muted" style="margin:0">You are at</p>
-    <div class="big" id="zone">…</div>
-    <p style="margin:14px 0 0;font-weight:700">What's happening?</p>
-    <div class="types" id="types">
-      <button data-type="medical">🩺 Medical</button>
-      <button data-type="fire">🔥 Fire / smoke</button>
-      <button data-type="crowd">👥 Crowd / pushing</button>
-      <button data-type="security">🛡️ Security</button>
-      <button data-type="lost">🧒 Lost person</button>
-      <button data-type="facilities">🧰 Facilities</button>
-      <button data-type="other" style="grid-column:span 2">Something else</button>
-    </div>
-    <label for="text" class="muted">Details (optional, any language)</label>
-    <textarea id="text" maxlength="500" placeholder="e.g. Person fainted near exit 3"></textarea>
-    <button class="send" id="send" disabled>Send for help</button>
-    <p class="callout">In danger right now? Call <a href="tel:112"><b>112</b></a>. No app or login needed. Your location is taken from this poster.</p>
+    <section class="panel">
+      <div class="tag"><b>YOU ARE AT</b><span lang="hi">आप यहाँ हैं</span></div>
+      <div class="big" id="zone">…</div>
+      <p class="lede">Taken from the poster you scanned.</p>
+    </section>
+    <section class="panel">
+      <div class="tag"><b>WHAT'S HAPPENING?</b><span lang="hi">क्या हो रहा है?</span></div>
+      <div class="types" id="types">
+        <button data-type="medical"><img src="/img/icon-medical.svg" alt="">Medical</button>
+        <button data-type="fire"><img src="/img/icon-fire.svg" alt="">Fire or smoke</button>
+        <button data-type="crowd"><img src="/img/icon-crowd.svg" alt="">Crowd or pushing</button>
+        <button data-type="security"><img src="/img/icon-security.svg" alt="">Security</button>
+        <button data-type="lost"><img src="/img/icon-lost.svg" alt="">Lost person</button>
+        <button data-type="facilities"><img src="/img/icon-facilities.svg" alt="">Facilities</button>
+        <button data-type="other" class="wide"><img src="/img/icon-other.svg" alt="">Something else</button>
+      </div>
+      <label for="text" class="lede">Details (optional, any language)</label>
+      <textarea id="text" maxlength="500" placeholder="e.g. Person fainted near exit 3"></textarea>
+      <button class="send" id="send" disabled>SEND FOR HELP</button>
+      <p class="callout">In danger right now? Call <a href="tel:112"><b>112</b></a>. No app or login needed.</p>
+    </section>
   </main>
   <script type="module" src="/js/report.js"></script>
 </body>

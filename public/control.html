@@ -4,34 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SignalBox · Control room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="icon" href="/img/signal-logo.svg">
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="/">SIGNAL<span>BOX</span></a>
-    <span class="event" id="event"></span><span class="live">● LIVE</span><span class="clock" id="clock"></span>
-    <nav class="nav"><a class="on" href="/control">Control room</a><a href="/responder" target="_blank">Responder app</a><a href="/posters" target="_blank">QR posters</a><a href="/review">Review</a></nav>
-    <div class="kpis" id="kpis"></div>
-  </header>
+  <div class="mast">
+    <header class="masthead">
+      <a class="brand" href="/"><img src="/img/signal-logo.svg" alt=""><span>SIGNALBOX</span></a>
+      <div class="event"><b id="event"></b><span lang="hi">नियंत्रण कक्ष · Control room</span></div>
+      <span class="sticker live">LIVE</span>
+      <span class="clock" id="clock"></span>
+      <div class="kpis" id="kpis"></div>
+    </header>
+  </div>
+  <nav class="nav subnav" aria-label="Pages"><a class="on" href="/control">Control room</a><a href="/responder" target="_blank">Responder app</a><a href="/posters" target="_blank">QR posters</a><a href="/review">Review</a></nav>
   <main class="control">
     <section class="panel">
-      <h2>Live venue map</h2>
-      <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Venue map"></svg>
+      <div class="tag"><b>LIVE VENUE MAP</b><span lang="hi">लाइव नक्शा</span></div>
+      <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Venue map with zones, incidents and responders"></svg>
       <div class="legend">
-        <span><i style="background:#16a34a"></i>Zone under 60%</span><span><i style="background:#e58a00"></i>60–85%</span><span><i style="background:#e5484d"></i>Over 85% of safe limit</span>
-        <span><i style="background:#e5484d"></i>Incident pin (colour = priority, blinking = escalated)</span><span><i style="background:#1c64ec"></i>Responder</span>
+        <span><i style="background:#c9f0d6"></i>Under 60% full</span><span><i style="background:#ffe2b8"></i>60–85%</span><span><i style="background:#ffc9cb"></i>Over 85% of safe limit</span>
+        <span><i style="background:#e5484d"></i>Incident (colour = priority, blinking = escalated)</span><span><i style="background:#16a34a"></i>Responder free</span>
       </div>
-      <h2>Zone headcounts · simulate gate scans</h2>
+      <h2>Zone headcounts <span class="muted" style="font-family:var(--body);font-size:14px">Simulate gate scans</span></h2>
       <div id="zones"></div>
     </section>
     <section class="panel">
+      <div class="tag"><b>INCIDENT QUEUE</b><span lang="hi">घटना सूची</span></div>
       <div class="queue-head">
-        <h2>Incident queue</h2>
-        <button class="ghost" id="demo">Run demo scenario</button>
+        <button id="demo">Run demo scenario</button>
         <button class="ghost" id="reset">Reset</button>
       </div>
       <div id="queue"></div>
-      <details id="resolvedBox"><summary class="muted">Resolved (<span id="resolvedCount">0</span>)</summary><div id="resolved"></div></details>
+      <details id="resolvedBox"><summary>Resolved (<span id="resolvedCount">0</span>)</summary><div id="resolved"></div></details>
     </section>
   </main>
   <script src="/socket.io/socket.io.js"></script>
