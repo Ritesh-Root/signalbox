@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:960px;height:540px;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;color:#1F1B2E;background:#F4F2F8;overflow:hidden}
+.app{display:grid;grid-template-columns:150px 1fr;height:540px}
+.side{background:#2A0F40;color:#D9CCE8;padding:14px 12px}
+.logo{font-family:Impact,sans-serif;font-size:24px;color:#FFE01B;letter-spacing:.5px;margin-bottom:18px}
+.logo span{color:#fff}
+.nav div{padding:8px 10px;border-radius:8px;font-size:14px;margin-bottom:4px}
+.nav div.on{background:#4B1A6B;color:#fff;font-weight:700}
+.main{display:flex;flex-direction:column;padding:12px 14px;gap:10px}
+.top{display:flex;align-items:center;gap:12px}
+.ev{font-weight:700;font-size:17px}
+.live{background:#E5484D;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px}
+.clock{font-variant-numeric:tabular-nums;color:#6B6B80;font-size:14px}
+.kpis{margin-left:auto;display:flex;gap:8px}
+.kpi{background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;color:#6B6B80;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.kpi b{display:block;font-size:17px;color:#1F1B2E}
+.body{display:grid;grid-template-columns:1fr 290px;gap:10px;flex:1}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:10px}
+.card h5{font-size:13px;letter-spacing:1px;color:#6B6B80;margin-bottom:8px}
+.inc{border-left:5px solid;border-radius:8px;background:#FAFAFC;padding:7px 9px;margin-bottom:7px;font-size:12.5px;line-height:1.3}
+.inc b{font-size:13.5px}
+.inc .t{float:right;font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 6px;color:#fff}
+.r{border-color:#E5484D}.o{border-color:#E58A00}.y{border-color:#1C64EC}.g{border-color:#16A34A;opacity:.75}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bar{font-size:12px;color:#6B6B80}
+.bar b{color:#1F1B2E;font-size:13px}
+.track{height:8px;border-radius:5px;background:#ECEAF2;margin-top:4px;overflow:hidden}
+.fill{height:100%;border-radius:5px}
+</style></head>
+<body><div class="app">
+  <div class="side">
+    <div class="logo">SIGNAL<span>BOX</span></div>
+    <div class="nav">
+      <div class="on">Live map</div><div>Incidents</div><div>Crowd</div><div>Venue setup</div><div>Vendors</div><div>Team</div><div>Reports</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="top">
+      <span class="ev">Convocation 2027 · Main Campus</span><span class="live">● LIVE</span><span class="clock">14:32:07</span>
+      <div class="kpis">
+        <div class="kpi"><b>3</b>Open incidents</div>
+        <div class="kpi"><b>42</b>On duty</div>
+        <div class="kpi"><b>8,240</b>Inside venue</div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="card" style="padding:8px">
+        <svg width="100%" height="386" viewBox="0 0 470 390">
+          <rect x="0" y="0" width="470" height="390" rx="8" fill="#EEF3FB"/>
+          <path d="M0 195 H470 M235 0 V390" stroke="#D8E1F0" stroke-width="14"/>
+          <rect x="20" y="18" width="190" height="155" rx="10" fill="#FBD5D6" stroke="#E5484D" stroke-width="2.5"/>
+          <text x="34" y="44" font-size="15" font-weight="700" fill="#1F1B2E">Main Hall</text><text x="34" y="64" font-size="13" fill="#C62F35" font-weight="700">92% of safe limit</text>
+          <rect x="258" y="18" width="192" height="155" rx="10" fill="#FDE8C8" stroke="#E58A00" stroke-width="2.5"/>
+          <text x="272" y="44" font-size="15" font-weight="700" fill="#1F1B2E">Food Court</text><text x="272" y="64" font-size="13" fill="#B86E00" font-weight="700">86%</text>
+          <rect x="20" y="217" width="190" height="155" rx="10" fill="#D9F2E1" stroke="#16A34A" stroke-width="2.5"/>
+          <text x="34" y="243" font-size="15" font-weight="700" fill="#1F1B2E">Parking</text><text x="34" y="263" font-size="13" fill="#11823B" font-weight="700">41%</text>
+          <rect x="258" y="217" width="120" height="155" rx="10" fill="#D9F2E1" stroke="#16A34A" stroke-width="2.5"/>
+          <text x="270" y="243" font-size="15" font-weight="700" fill="#1F1B2E">Stage</text><text x="270" y="263" font-size="13" fill="#11823B" font-weight="700">64%</text>
+          <rect x="390" y="217" width="60" height="155" rx="10" fill="#fff" stroke="#1C64EC" stroke-width="2.5"/>
+          <text x="420" y="290" font-size="22" text-anchor="middle" fill="#1C64EC" font-weight="700">+</text><text x="420" y="312" font-size="11" text-anchor="middle" fill="#1C64EC" font-weight="700">Medical</text>
+          <g><circle cx="150" cy="120" r="13" fill="#E5484D"/><text x="150" y="125" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">!</text></g>
+          <g><circle cx="400" cy="124" r="13" fill="#E58A00"/><text x="400" y="129" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">!</text></g>
+          <g><circle cx="235" cy="16" r="12" fill="#1C64EC"/><text x="235" y="21" font-size="12" font-weight="800" text-anchor="middle" fill="#fff">V</text></g>
+          <circle cx="182" cy="140" r="7" fill="#1C64EC"/><circle cx="200" cy="186" r="7" fill="#1C64EC"/><circle cx="330" cy="186" r="7" fill="#1C64EC"/><circle cx="110" cy="205" r="7" fill="#1C64EC"/><circle cx="420" cy="205" r="7" fill="#1C64EC"/>
+          <path d="M200 186 Q178 160 160 130" stroke="#1C64EC" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+          <text x="242" y="190" font-size="11" fill="#6B6B80">Gate 1</text><text x="12" y="190" font-size="11" fill="#6B6B80">Gate 2</text>
+        </svg>
+        <div class="bars" style="margin-top:6px">
+          <div class="bar"><b>Setup</b> 18/18<div class="track"><div class="fill" style="width:100%;background:#16A34A"></div></div></div>
+          <div class="bar"><b>Vendors</b> 11/12<div class="track"><div class="fill" style="width:92%;background:#1C64EC"></div></div></div>
+          <div class="bar"><b>Volunteers</b> 42/45<div class="track"><div class="fill" style="width:93%;background:#1C64EC"></div></div></div>
+          <div class="bar"><b>Avg. ack</b> 38 s<div class="track"><div class="fill" style="width:63%;background:#E3B900"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h5>INCIDENT QUEUE</h5>
+        <div class="inc r"><span class="t" style="background:#E5484D">P1</span><b>Medical · Main Hall, Row F</b><br>Person fainted near exit 3<br>Med team 2 en route · ack 00:38</div>
+        <div class="inc o"><span class="t" style="background:#E58A00">P2</span><b>Crowd · Food Court</b><br>86% of safe limit, rising<br>Gate C diverted · broadcast sent</div>
+        <div class="inc y"><span class="t" style="background:#1C64EC">P3</span><b>Vendor · Gate 2</b><br>Water tanker 25 min late<br>Logistics lead notified</div>
+        <div class="inc y"><span class="t" style="background:#1C64EC">P3</span><b>Facilities · Block B</b><br>Washroom needs cleaning<br>Housekeeping crew assigned</div>
+        <div class="inc g"><span class="t" style="background:#16A34A">DONE</span><b>Lost person · Parking</b><br>Reunited with family · 13:58</div>
+      </div>
+    </div>
+  </div>
+</div></body></html>

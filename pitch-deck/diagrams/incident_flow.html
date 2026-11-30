@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:380px;background:#fff;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;color:#2E2A3B;overflow:hidden}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:34px;padding:18px 4px 0}
+.step{border:2.5px solid #4B1A6B;border-radius:12px;padding:12px 11px 10px;height:214px;position:relative;background:#fff}
+.step.hot{background:#FFF7C2;border-color:#E3B900}
+.num{position:absolute;top:-16px;left:10px;width:32px;height:32px;border-radius:50%;background:#4B1A6B;color:#FFE01B;font-family:Impact,sans-serif;font-size:19px;display:flex;align-items:center;justify-content:center}
+.step h4{font-family:Impact,sans-serif;font-weight:normal;font-size:22px;color:#4B1A6B;letter-spacing:.5px;margin:6px 0 5px}
+.step p{font-size:15.5px;line-height:1.3}
+.step .arr{position:absolute;right:-33px;top:90px}
+.esc{position:absolute;left:calc(4px + 2*(100% - 8px - 170px)/6 + 68px);}
+.row2{position:relative;height:74px}
+.escbox{position:absolute;top:20px;left:404px;width:740px;height:46px;border:2.5px solid #E5484D;border-radius:12px;background:#FFF1F1;padding:7px 12px;font-size:14.5px;line-height:1.3}
+.escbox b{color:#C62F35;font-family:Impact,sans-serif;font-weight:normal;font-size:18px;letter-spacing:.5px}
+.up{position:absolute;top:0;left:0}
+.legend{display:flex;align-items:center;gap:12px;padding:4px 4px 0;font-size:14.5px}
+.chip{border-radius:999px;padding:5px 12px;font-weight:700;font-size:13.5px;color:#fff}
+.p1{background:#E5484D}.p2{background:#E58A00}.p3{background:#16A34A}
+.audit{margin-left:auto;font-weight:600;color:#4B1A6B}
+</style></head>
+<body>
+<div class="flow">
+  <div class="step"><div class="num">1</div><h4>REPORT</h4><p>QR scan, app tap or SMS. Zone is auto-tagged; photo optional. Takes under 15 s.</p>
+    <svg class="arr" width="32" height="30" viewBox="0 0 32 30"><path d="M0 15 H20" stroke="#4B1A6B" stroke-width="5"/><path d="M17 4 L31 15 L17 26 Z" fill="#4B1A6B"/></svg></div>
+  <div class="step"><div class="num">2</div><h4>TRIAGE</h4><p>AI + rules set type (medical, fire, crowd, security, lost) and priority P1–P3. Duplicates merged.</p>
+    <svg class="arr" width="32" height="30" viewBox="0 0 32 30"><path d="M0 15 H20" stroke="#4B1A6B" stroke-width="5"/><path d="M17 4 L31 15 L17 26 Z" fill="#4B1A6B"/></svg></div>
+  <div class="step"><div class="num">3</div><h4>DISPATCH</h4><p>Nearest free responder with the right skill gets an alert with location and the SOP checklist.</p>
+    <svg class="arr" width="32" height="30" viewBox="0 0 32 30"><path d="M0 15 H20" stroke="#4B1A6B" stroke-width="5"/><path d="M17 4 L31 15 L17 26 Z" fill="#4B1A6B"/></svg></div>
+  <div class="step hot"><div class="num">4</div><h4>ACKNOWLEDGE</h4><p>Responder taps "On my way". A timer runs for every alert until someone accepts it.</p>
+    <svg class="arr" width="32" height="30" viewBox="0 0 32 30"><path d="M0 15 H20" stroke="#4B1A6B" stroke-width="5"/><path d="M17 4 L31 15 L17 26 Z" fill="#4B1A6B"/></svg></div>
+  <div class="step"><div class="num">5</div><h4>RESOLVE</h4><p>On-site updates and photo. Control room sees status live and closes the incident.</p>
+    <svg class="arr" width="32" height="30" viewBox="0 0 32 30"><path d="M0 15 H20" stroke="#4B1A6B" stroke-width="5"/><path d="M17 4 L31 15 L17 26 Z" fill="#4B1A6B"/></svg></div>
+  <div class="step"><div class="num">6</div><h4>REVIEW</h4><p>Full timeline, response times and heatmaps feed an automatic after-action report.</p></div>
+</div>
+<div class="row2">
+  <svg class="up" width="1200" height="96" viewBox="0 0 1200 96">
+    <!-- from escalation box up to Dispatch (step 3) and from Acknowledge (step 4) down -->
+    <path d="M404 43 H382 V0" style="display:none"/><path d="M497 20 V6" stroke="#E5484D" stroke-width="4" fill="none"/>
+    <path d="M487 14 L497 0 L507 14 Z" fill="#E5484D"/>
+    <path d="M700 0 V20" stroke="#E5484D" stroke-width="4" fill="none" stroke-dasharray="6 4"/>
+  </svg>
+  <div class="escbox" style="left:404px"><b>NO ACK IN TIME? AUTO-ESCALATE:</b>&nbsp; next responder → zone supervisor → control room → 108 / 112</div>
+</div>
+<div class="legend">
+  <span class="chip p1">P1 Critical · ack in 60 s</span>
+  <span class="chip p2">P2 Urgent · 3 min</span>
+  <span class="chip p3">P3 Routine · 10 min</span>
+  <span class="audit">Every step is time-stamped → complete audit trail</span>
+</div>
+</body></html>

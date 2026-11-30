@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a0f40">
+  <title>SignalBox · Responder</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar"><a class="logo" href="/">SIGNAL<span>BOX</span></a><span class="muted" style="color:#cdbee0">Responder app</span></header>
+  <main class="phone">
+    <p><select id="who" aria-label="Who are you?" style="width:100%"></select></p>
+    <div id="main"></div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/responder.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "signalbox",
+  "version": "0.1.0",
+  "description": "SignalBox MVP: QR incident reporting, live control-room map and auto-dispatch with escalation for large events (TechXpress TX-MGT-02).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "ACK_SCALE=0.25 node src/server.js",
+    "test": "node --test",
+    "reset": "rm -f data/state.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  }
+}

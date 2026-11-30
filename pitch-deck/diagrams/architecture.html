@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:400px;background:#fff;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;color:#2E2A3B;overflow:hidden}
+.wrap{display:grid;grid-template-columns:238px 46px 1fr 46px 238px;height:400px;padding:2px}
+h3{font-family:Impact,sans-serif;font-weight:normal;color:#4B1A6B;font-size:21px;letter-spacing:.6px;margin-bottom:8px;height:26px}
+.item{border:2px solid #4B1A6B;border-radius:10px;padding:6px 10px;margin-bottom:8px;font-size:14px;line-height:1.2;height:64px;display:flex;flex-direction:column;justify-content:center}
+.item b{font-size:16px;color:#4B1A6B}
+.item.future{border-style:dashed;color:#6B6B80}.item.future b{color:#6B6B80}
+.arrow{display:flex;align-items:center;justify-content:center;padding-top:30px}
+.core{border:3px solid #4B1A6B;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;margin-top:34px;height:356px}
+.hdr{background:#4B1A6B;color:#fff;font-family:Impact,sans-serif;font-size:21px;padding:7px 12px;letter-spacing:.6px}
+.hdr span{font-family:"Avenir Next",sans-serif;font-size:14px;color:#FFE01B;font-weight:600;margin-left:8px;letter-spacing:0}
+.gw{margin:9px 10px 0;background:#E8F0FE;border:2px solid #1C64EC;border-radius:8px;padding:6px;text-align:center;font-size:14.5px;font-weight:600;color:#174EB5}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 10px}
+.svc div{background:#FFF7C2;border:2px solid #E3B900;border-radius:9px;padding:6px 9px;font-size:13.5px;line-height:1.2;height:70px}
+.svc div b{display:block;font-size:15.5px;color:#4B1A6B;margin-bottom:2px}
+.lbl{margin:0 10px 5px;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#6B6B80}
+.data{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 10px}
+.data div{border:2px solid #8B8BA0;border-radius:8px;padding:6px 4px;font-size:13.5px;text-align:center;background:#F6F6FA;line-height:1.2}
+.data div b{display:block;font-size:14.5px}
+.data div.ext{border-style:dashed}
+.out .item{border-color:#1C64EC}.out .item b{color:#174EB5}
+</style></head>
+<body><div class="wrap">
+  <div class="col">
+    <h3>WHO REPORTS</h3>
+    <div class="item"><b>Attendees</b>Scan zone QR poster → web form, no app</div>
+    <div class="item"><b>Volunteers &amp; staff</b>PWA app: tasks, check-ins, SOS</div>
+    <div class="item"><b>Entry gates</b>QR ticket scans → live headcount</div>
+    <div class="item"><b>SMS / WhatsApp</b>Fallback when data is down</div>
+    <div class="item future"><b>CCTV / IoT (later)</b>Crowd density, panic buttons</div>
+  </div>
+  <div class="arrow"><svg width="46" height="70" viewBox="0 0 46 70"><path d="M2 35 H30" stroke="#4B1A6B" stroke-width="6"/><path d="M26 18 L44 35 L26 52 Z" fill="#4B1A6B"/></svg></div>
+  <div>
+    <div class="core">
+      <div class="hdr">SIGNALBOX CORE<span>Node.js + Express · Socket.IO real-time</span></div>
+      <div class="gw">API gateway · secure login · role-based access for every team</div>
+      <div class="svc">
+        <div><b>Incident triage</b>AI + keyword rules: type, severity, duplicates</div>
+        <div><b>Dispatch &amp; escalation</b>Nearest qualified responder, ack timers</div>
+        <div><b>Crowd monitor</b>Zone occupancy vs. safe capacity</div>
+        <div><b>Setup &amp; vendors</b>Zone checklists, delivery slots, gate passes</div>
+        <div><b>Alerts &amp; broadcast</b>Push, SMS, zone announcements</div>
+        <div><b>Audit log &amp; reports</b>Every action time-stamped</div>
+      </div>
+      <div class="lbl">DATA &amp; EXTERNAL SERVICES</div>
+      <div class="data">
+        <div><b>PostgreSQL</b>+ PostGIS zones</div>
+        <div><b>Redis</b>pub/sub · timers</div>
+        <div class="ext"><b>LLM API</b>text triage</div>
+        <div class="ext"><b>FCM · SMS</b>gateway</div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><svg width="46" height="70" viewBox="0 0 46 70"><path d="M2 35 H30" stroke="#1C64EC" stroke-width="6"/><path d="M26 18 L44 35 L26 52 Z" fill="#1C64EC"/></svg></div>
+  <div class="col out">
+    <h3>WHO ACTS</h3>
+    <div class="item"><b>Control room</b>Live venue map &amp; incident queue</div>
+    <div class="item"><b>Responders</b>Medical, security, fire: alert + SOP</div>
+    <div class="item"><b>Volunteers &amp; vendors</b>Task lists, slots, gate passes</div>
+    <div class="item"><b>Attendees in a zone</b>Broadcasts: PA, SMS, push</div>
+    <div class="item"><b>Organisers</b>After-action report &amp; analytics</div>
+  </div>
+</div></body></html>

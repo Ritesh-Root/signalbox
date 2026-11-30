@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalBox · QR posters</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">SIGNAL<span>BOX</span></a>
+    <nav class="nav"><a href="/control">Control room</a><a href="/responder">Responder app</a><a class="on" href="/posters">QR posters</a><a href="/review">Review</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="noprint" style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <p class="muted" style="margin:0 auto 0 0">Print one poster per zone. Phones on the same Wi-Fi can scan them. Set <code>PUBLIC_URL</code> when the server runs elsewhere.</p>
+      <button onclick="print()">Print posters</button>
+    </div>
+    <div class="posters" id="posters"></div>
+  </main>
+  <script type="module">
+    import { api, esc } from '/js/common.js';
+    const s = await api('/api/state');
+    document.querySelector('#posters').innerHTML = s.zones.map((z) => `
+      <div class="poster">
+        <div class="muted">${esc(s.event.name)}</div>
+        <div class="big" style="margin:6px 0">Need help? Scan to report</div>
+        <img src="/api/qr/${z.id}.svg" alt="QR code for ${esc(z.name)}">
+        <div class="zone">${esc(z.name)}</div>
+        <div class="url">${esc(s.reportBase + z.id)}</div>
+        <div class="muted" style="margin-top:6px">No app needed · Emergency: 112</div>
+      </div>`).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a0f40">
+  <title>Report a problem · SignalBox</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar"><span class="logo">SIGNAL<span>BOX</span></span><span id="event" style="color:#cdbee0;font-size:14px"></span></header>
+  <main class="phone" id="main">
+    <p class="muted" style="margin:0">You are at</p>
+    <div class="big" id="zone">…</div>
+    <p style="margin:14px 0 0;font-weight:700">What's happening?</p>
+    <div class="types" id="types">
+      <button data-type="medical">🩺 Medical</button>
+      <button data-type="fire">🔥 Fire / smoke</button>
+      <button data-type="crowd">👥 Crowd / pushing</button>
+      <button data-type="security">🛡️ Security</button>
+      <button data-type="lost">🧒 Lost person</button>
+      <button data-type="facilities">🧰 Facilities</button>
+      <button data-type="other" style="grid-column:span 2">Something else</button>
+    </div>
+    <label for="text" class="muted">Details (optional, any language)</label>
+    <textarea id="text" maxlength="500" placeholder="e.g. Person fainted near exit 3"></textarea>
+    <button class="send" id="send" disabled>Send for help</button>
+    <p class="callout">In danger right now? Call <a href="tel:112"><b>112</b></a>. No app or login needed. Your location is taken from this poster.</p>
+  </main>
+  <script type="module" src="/js/report.js"></script>
+</body>
+</html>

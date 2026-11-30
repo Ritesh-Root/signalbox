@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalBox · After-action review</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">SIGNAL<span>BOX</span></a>
+    <nav class="nav"><a href="/control">Control room</a><a href="/responder">Responder app</a><a href="/posters">QR posters</a><a class="on" href="/review">Review</a></nav>
+  </header>
+  <main class="wrap">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <h1 style="margin-right:auto">After-action review</h1>
+      <a href="/api/export"><button>Download full log (JSON)</button></a>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <table>
+      <thead><tr><th>Incident</th><th>Type</th><th>Zone</th><th>Reported</th><th>Time to ack</th><th>Time to resolve</th><th>Escalation</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/review.js"></script>
+</body>
+</html>
